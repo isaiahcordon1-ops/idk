@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPRINT — Train Hard. Stay Strong.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+   ============================================================ */
+:root {
+  --black: #050505;
+  --black-2: #0d0d0d;
+  --black-3: #141414;
+  --black-4: #1c1c1c;
+  --grey-1: #2a2a2a;
+  --grey-2: #444;
+  --grey-3: #888;
+  --grey-4: #bbb;
+  --white: #f5f5f0;
+  --white-pure: #ffffff;
+  --gold: #C9A840;
+  --gold-dark: #9d7e23;
+  --gold-bright: #e8c355;
+  --red: #d63a2f;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-cond: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --nav-h: 72px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width .15s var(--ease-out), height .15s var(--ease-out), background .2s;
+  mix-blend-mode: exclusion;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(201,168,64,.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform .08s linear, width .2s var(--ease-out), height .2s var(--ease-out), opacity .2s;
+}
+body:hover .cursor-ring { opacity: 1; }
+.cursor.hover { width: 20px; height: 20px; }
+.cursor-ring.hover { width: 56px; height: 56px; border-color: var(--gold); }
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: none; border: none; background: none; font-family: var(--font-cond); }
+
+/* ============================================================
+   ANNOUNCEMENT BAR
+   ============================================================ */
+.announcement {
+  background: var(--gold);
+  color: var(--black);
+  height: 38px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+.announcement-track {
+  display: flex;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+  gap: 0;
+}
+.announcement-track span {
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: 0 52px;
+  flex-shrink: 0;
+}
+.announcement-track span::before {
+  content: '✦';
+  margin-right: 14px;
+  opacity: .6;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 38px;
+  left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  transition: background .4s var(--ease-out), backdrop-filter .4s, border-color .3s;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(5,5,5,.88);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border-color: rgba(201,168,64,.12);
+}
+.nav-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: .06em;
+  color: var(--white);
+  position: relative;
+}
+.nav-logo .s {
+  color: var(--gold);
+}
+.nav-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: width .3s var(--ease-out);
+}
+.nav-logo:hover::after { width: 100%; }
+
+.nav-links {
+  display: flex;
+  gap: 44px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--grey-4);
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width .25s var(--ease-out);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.nav-icon {
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background .2s;
+  position: relative;
+}
+.nav-icon:hover { background: rgba(255,255,255,.07); }
+.nav-icon svg { width: 18px; height: 18px; stroke: var(--grey-4); stroke-width: 1.4; fill: none; transition: stroke .2s; }
+.nav-icon:hover svg { stroke: var(--white); }
+.cart-count {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 16px; height: 16px;
+  background: var(--gold);
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-cond);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 80px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.08);
+  animation: heroScale 12s var(--ease-out) forwards;
+}
+@keyframes heroScale {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(5,5,5,.88) 0%,
+    rgba(5,5,5,.5) 50%,
+    rgba(5,5,5,.15) 100%
+  );
+}
+.hero-overlay-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 280px;
+  background: linear-gradient(to top, var(--black), transparent);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+  width: 100%;
+}
+.hero-eyebrow {
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp .8s .4s var(--ease-out) forwards;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  display: block;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 8.5vw, 130px);
+  line-height: .92;
+  letter-spacing: .02em;
+  color: var(--white);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.hero-title .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(100%);
+}
+.hero-title .line:nth-child(1) { animation: lineUp .9s .5s var(--ease-out) forwards; }
+.hero-title .line:nth-child(2) { animation: lineUp .9s .65s var(--ease-out) forwards; }
+.hero-title .line-gold { color: var(--gold); }
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  max-width: 440px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp .8s .9s var(--ease-out) forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp .8s 1.05s var(--ease-out) forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  padding: 18px 38px;
+  position: relative;
+  overflow: hidden;
+  transition: color .3s;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  transform: translateX(-100%);
+  transition: transform .35s var(--ease-out);
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:hover { color: var(--gold); }
+.btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
+.btn-primary svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .2s var(--ease-out); }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255,255,255,.2);
+  color: var(--grey-4);
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 17px 34px;
+  transition: border-color .25s, color .25s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.5); color: var(--white); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 64px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeIn 1s 1.4s forwards;
+}
+.hero-scroll span {
+  font-family: var(--font-cond);
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: var(--grey-3);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lineUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   TRUST BAR
+   ============================================================ */
+.trust-bar {
+  background: var(--black-3);
+  border-top: 1px solid rgba(201,168,64,.1);
+  border-bottom: 1px solid rgba(201,168,64,.1);
+  padding: 36px 0;
+}
+.trust-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 48px;
+  position: relative;
+}
+.trust-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 44px;
+  background: rgba(255,255,255,.08);
+}
+.trust-icon {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(201,168,64,.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.trust-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.4; }
+.trust-label {
+  font-family: var(--font-cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.trust-desc {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--grey-3);
+  letter-spacing: .04em;
+}
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+.section {
+  padding: 120px 0;
+}
+.section-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 64px;
+}
+.section-title-group {}
+.section-eyebrow {
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 62px);
+  letter-spacing: .03em;
+  line-height: 1;
+  color: var(--white);
+}
+
+.view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  border-bottom: 1px solid rgba(201,168,64,.25);
+  padding-bottom: 4px;
+  transition: color .2s, border-color .2s;
+}
+.view-all:hover { color: var(--gold); border-color: var(--gold); }
+.view-all svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .2s; }
+.view-all:hover svg { transform: translateX(4px); }
+
+/* ============================================================
+   PRODUCT GRID
+   ============================================================ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.product-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.product-card {
+  background: var(--black-2);
+  position: relative;
+  overflow: hidden;
+  group: true;
+}
+.product-card-img {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--black-3);
+}
+.product-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .7s var(--ease-out);
+}
+.product-card:hover .product-card-img img {
+  transform: scale(1.06);
+}
+.product-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  z-index: 2;
+}
+.product-card-actions {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 16px;
+  transform: translateY(100%);
+  transition: transform .35s var(--ease-out);
+  z-index: 3;
+  background: linear-gradient(to top, rgba(5,5,5,.9) 0%, transparent 100%);
+}
+.product-card:hover .product-card-actions {
+  transform: translateY(0);
+}
+.btn-atc {
+  width: 100%;
+  padding: 13px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-align: center;
+  display: block;
+  transition: background .2s, color .2s;
+}
+.btn-atc:hover { background: var(--black); color: var(--gold); outline: 1px solid var(--gold); }
+
+.product-card-info {
+  padding: 18px 20px 24px;
+}
+.product-card-name {
+  font-family: var(--font-cond);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.product-card-prices {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.price-current {
+  font-family: var(--font-cond);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.price-compare {
+  font-size: 12px;
+  color: var(--grey-3);
+  text-decoration: line-through;
+}
+.product-card-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.swatch {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  cursor: none;
+  transition: border-color .15s, transform .15s;
+}
+.swatch:hover { border-color: var(--white); transform: scale(1.15); }
+.swatch.active { border-color: var(--gold); }
+
+/* ============================================================
+   CATEGORY BANNER
+   ============================================================ */
+.category-banner {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.category-banner.half-height { height: 380px; }
+.category-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transform: scale(1);
+  transition: transform 8s linear;
+}
+.category-banner:hover img { transform: scale(1.04); }
+.category-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(5,5,5,.75) 0%,
+    rgba(5,5,5,.25) 60%,
+    transparent 100%
+  );
+}
+.category-banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 64px 56px;
+  max-width: 560px;
+}
+.category-banner-tag {
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.category-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: .04em;
+  line-height: .95;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.category-banner-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,245,240,.65);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+/* ============================================================
+   FEATURED PRODUCT
+   ============================================================ */
+.featured-product {
+  background: var(--black-2);
+  position: relative;
+  overflow: hidden;
+}
+.featured-product-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+}
+.fp-media {
+  position: relative;
+  background: var(--black-3);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fp-media img {
+  width: 80%;
+  transition: transform .8s var(--ease-out);
+  filter: drop-shadow(0 40px 80px rgba(0,0,0,.8));
+}
+.featured-product:hover .fp-media img {
+  transform: scale(1.04) translateY(-6px);
+}
+.fp-bg-text {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 200px;
+  color: rgba(255,255,255,.025);
+  letter-spacing: .02em;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.fp-info {
+  padding: 80px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fp-eyebrow {
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.fp-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.2vw, 52px);
+  letter-spacing: .04em;
+  line-height: .96;
+  margin-bottom: 20px;
+}
+.fp-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.fp-price {
+  font-family: var(--font-cond);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+}
+.fp-compare {
+  font-size: 16px;
+  color: var(--grey-3);
+  text-decoration: line-through;
+}
+.fp-save {
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+.fp-divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(201,168,64,.3);
+  margin-bottom: 32px;
+}
+.fp-variants-label {
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+  margin-bottom: 14px;
+}
+.fp-colors {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.fp-color {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: none;
+  transition: border-color .15s, transform .15s;
+  position: relative;
+}
+.fp-color.active { border-color: var(--gold); }
+.fp-color:hover { transform: scale(1.1); }
+
+.fp-atc-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.fp-atc {
+  flex: 1;
+  padding: 18px;
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: color .3s;
+}
+.fp-atc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--black-2);
+  transform: translateX(-100%);
+  transition: transform .3s var(--ease-out);
+}
+.fp-atc:hover::before { transform: translateX(0); }
+.fp-atc:hover { color: var(--gold); border: 1px solid var(--gold); }
+.fp-atc span { position: relative; z-index: 1; }
+.fp-bin {
+  padding: 18px 24px;
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--grey-4);
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: border-color .2s, color .2s;
+}
+.fp-bin:hover { border-color: rgba(255,255,255,.35); color: var(--white); }
+
+.fp-trust-row {
+  display: flex;
+  gap: 24px;
+}
+.fp-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--grey-3);
+  letter-spacing: .04em;
+}
+.fp-trust-item svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+
+/* ============================================================
+   SPLIT BANNER (full-bleed two-column)
+   ============================================================ */
+.split-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 480px;
+}
+.split-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.split-panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 8s linear;
+}
+.split-panel:hover img { transform: scale(1.05); }
+.split-panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,5,.85) 0%, rgba(5,5,5,.2) 60%, transparent 100%);
+}
+.split-panel-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px 48px;
+}
+.split-panel-tag {
+  font-family: var(--font-cond);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.split-panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: .04em;
+  color: var(--white);
+  margin-bottom: 20px;
+  line-height: .95;
+}
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 12px 22px;
+  transition: background .2s, border-color .2s;
+}
+.btn-sm:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+.btn-sm svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq {
+  background: var(--black-2);
+  padding: 100px 0;
+}
+.faq-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+.faq-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.faq-list {}
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  font-family: var(--font-cond);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--white);
+  text-align: left;
+  transition: color .2s;
+}
+.faq-question:hover { color: var(--gold); }
+.faq-question.active { color: var(--gold); }
+.faq-icon {
+  width: 28px; height: 28px;
+  border: 1px solid rgba(201,168,64,.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s, border-color .2s, transform .3s var(--ease-out);
+}
+.faq-question.active .faq-icon {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: rotate(45deg);
+}
+.faq-icon svg { width: 12px; height: 12px; stroke: var(--gold); fill: none; stroke-width: 2.5; transition: stroke .2s; }
+.faq-question.active .faq-icon svg { stroke: var(--black); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .45s var(--ease-out), padding .3s;
+}
+.faq-answer.open { max-height: 300px; }
+.faq-answer-inner {
+  padding: 0 0 28px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--grey-3);
+  line-height: 1.8;
+  letter-spacing: .02em;
+  max-width: 720px;
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials {
+  padding: 120px 0;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.testimonials::before {
+  content: '"';
+  position: absolute;
+  top: -60px;
+  right: 80px;
+  font-family: var(--font-display);
+  font-size: 500px;
+  color: rgba(201,168,64,.03);
+  pointer-events: none;
+  line-height: 1;
+}
+.testimonials-header {
+  max-width: 1440px;
+  margin: 0 auto 60px;
+  padding: 0 64px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rating-number {
+  font-family: var(--font-display);
+  font-size: 52px;
+  color: var(--gold);
+  line-height: 1;
+}
+.rating-stars { display: flex; gap: 3px; }
+.star { width: 16px; height: 16px; fill: var(--gold); }
+.rating-count {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--grey-3);
+  margin-top: 4px;
+  letter-spacing: .06em;
+}
+
+.testimonials-grid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.testimonial-card {
+  background: var(--black-2);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background .25s;
+}
+.testimonial-card:hover { background: var(--black-3); }
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40px; height: 2px;
+  background: var(--gold);
+}
+.testimonial-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+.t-star { width: 14px; height: 14px; fill: var(--gold); }
+.testimonial-text {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(245,245,240,.7);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  font-style: italic;
+  letter-spacing: .02em;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--grey-2);
+  overflow: hidden;
+  border: 1.5px solid rgba(201,168,64,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-cond);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.author-name {
+  font-family: var(--font-cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.author-verified {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: .1em;
+  font-family: var(--font-cond);
+  text-transform: uppercase;
+}
+.author-verified svg { width: 10px; height: 10px; stroke: var(--gold); fill: none; stroke-width: 2.5; }
+
+.testimonials-trust {
+  max-width: 1440px;
+  margin: 48px auto 0;
+  padding: 0 64px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,.05);
+  padding-top: 40px;
+}
+.testimonials-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--grey-3);
+}
+.testimonials-trust-item svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--black-2);
+  border-top: 1px solid rgba(201,168,64,.1);
+  padding: 80px 0 0;
+}
+.footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 60px;
+  padding-bottom: 64px;
+}
+.footer-brand-logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: .06em;
+  margin-bottom: 20px;
+}
+.footer-brand-logo .s { color: var(--gold); }
+.footer-brand-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--grey-3);
+  line-height: 1.75;
+  letter-spacing: .03em;
+  margin-bottom: 28px;
+}
+.footer-social {
+  display: flex;
+  gap: 10px;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .2s, background .2s;
+}
+.social-btn:hover { border-color: var(--gold); background: rgba(201,168,64,.1); }
+.social-btn svg { width: 14px; height: 14px; stroke: var(--grey-4); fill: none; stroke-width: 1.5; transition: stroke .2s; }
+.social-btn:hover svg { stroke: var(--gold); }
+
+.footer-col-title {
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links a {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--grey-3);
+  letter-spacing: .04em;
+  transition: color .2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-links a::before {
+  content: '';
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width .2s;
+}
+.footer-links a:hover::before { width: 14px; }
+
+.footer-newsletter {}
+.footer-newsletter-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--grey-3);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  letter-spacing: .03em;
+}
+.newsletter-form {
+  display: flex;
+  border: 1px solid rgba(201,168,64,.2);
+  transition: border-color .2s;
+}
+.newsletter-form:focus-within { border-color: var(--gold); }
+.newsletter-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--white);
+  letter-spacing: .06em;
+  outline: none;
+}
+.newsletter-input::placeholder { color: var(--grey-2); }
+.newsletter-submit {
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-cond);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  padding: 0 20px;
+  cursor: none;
+  transition: background .2s;
+}
+.newsletter-submit:hover { background: var(--gold-bright); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 24px 64px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-copy {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--grey-2);
+  letter-spacing: .08em;
+}
+.footer-copy strong { color: var(--grey-3); font-weight: 400; }
+.footer-payments { display: flex; gap: 10px; align-items: center; }
+.payment-icon {
+  background: rgba(255,255,255,.06);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-cond);
+  letter-spacing: .1em;
+  color: var(--grey-3);
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .75s var(--ease-out), transform .75s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .18s; }
+.reveal-delay-3 { transition-delay: .26s; }
+.reveal-delay-4 { transition-delay: .34s; }
+.reveal-delay-5 { transition-delay: .42s; }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity .75s var(--ease-out), transform .75s var(--ease-out);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity .75s var(--ease-out), transform .75s var(--ease-out);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ============================================================
+   LIVE BADGE / PROMO STRIP
+   ============================================================ */
+.promo-strip {
+  background: var(--black-3);
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  border-top: 1px solid rgba(201,168,64,.08);
+  border-bottom: 1px solid rgba(201,168,64,.08);
+}
+.promo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-cond);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--grey-4);
+}
+.promo-item svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+/* ============================================================
+   RESPONSIVE (mobile-first adjustments)
+   ============================================================ */
+@media (max-width: 1100px) {
+  .product-grid-5 { grid-template-columns: repeat(4, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 900px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .split-banner { grid-template-columns: 1fr; height: auto; }
+  .split-panel { height: 360px; }
+  .featured-product-inner { grid-template-columns: 1fr; }
+  .fp-media { height: 400px; }
+  .fp-info { padding: 48px 40px; }
+  .testimonials-grid { grid-template-columns: 1fr; gap: 2px; }
+  .trust-inner { grid-template-columns: 1fr; gap: 24px; }
+  .trust-item:not(:last-child)::after { display: none; }
+}
+@media (max-width: 680px) {
+  :root { --nav-h: 60px; }
+  .nav-links { display: none; }
+  .nav-inner { padding: 0 24px; }
+  .section-inner { padding: 0 24px; }
+  .hero-content { padding: 0 28px; }
+  .hero-scroll { display: none; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 1px; }
+  .category-banner { height: 320px; }
+  .category-banner-content { padding: 0 28px 36px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 36px; padding: 0 28px 48px; }
+  .footer-bottom { flex-direction: column; gap: 16px; padding: 20px 28px; }
+  .faq-inner { padding: 0 28px; }
+  .promo-strip { flex-direction: column; align-items: center; gap: 16px; padding: 24px; }
+  .testimonials-header { flex-direction: column; align-items: flex-start; gap: 20px; padding: 0 28px; }
+  .testimonials-grid { padding: 0 28px; }
+  .testimonials-trust { flex-direction: column; padding: 32px 28px; gap: 16px; }
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+}
+.loader.hide { opacity: 0; pointer-events: none; transform: translateY(-20px); }
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 48px;
+  letter-spacing: .1em;
+}
+.loader-logo .s { color: var(--gold); }
+.loader-bar {
+  width: 200px;
+  height: 1px;
+  background: var(--grey-1);
+  position: relative;
+  overflow: hidden;
+}
+.loader-progress {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: var(--gold);
+  width: 0;
+  animation: loadProgress 1.6s var(--ease-out) forwards;
+}
+@keyframes loadProgress {
+  to { width: 100%; }
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+.bg-alt { background: var(--black-2); }
+.section-dark { background: var(--black); }
+.overflow-hidden { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo"><span class="s">S</span>PRINT</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  <div class="announcement-track" id="announcementTrack">
+    <span>Free Shipping Over $75</span>
+    <span>New Compression Drop</span>
+    <span>Sale Now On</span>
+    <span>Free Returns Within 30 Days</span>
+    <span>Free Shipping Over $75</span>
+    <span>New Compression Drop</span>
+    <span>Sale Now On</span>
+    <span>Free Returns Within 30 Days</span>
+    <span>Free Shipping Over $75</span>
+    <span>New Compression Drop</span>
+    <span>Sale Now On</span>
+    <span>Free Returns Within 30 Days</span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="s">S</span>PRINT</a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Catalog</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <!-- Search -->
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <!-- Account -->
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <!-- Cart -->
+      <div class="nav-icon" style="position:relative">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <div class="cart-count">2</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-bg">
+    <!-- Heroic dark athletic photograph -->
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80&auto=format&fit=crop" alt="Elite athlete training" />
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">New Season Collection</div>
+    <h1 class="hero-title">
+      <span class="line">TRAIN HARD.</span>
+      <span class="line line-gold">STAY STRONG.</span>
+    </h1>
+    <p class="hero-sub">Upgrade your fitness journey with powerful gear built for performance and results</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">
+        <span>Shop Now</span>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#" class="btn-ghost">Explore Collections</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRUST BAR
+     ============================================================ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item reveal">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 13.78a19.79 19.79 0 01-3.07-8.67A2 2 0 011.9 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 17.92z"/></svg>
+      </div>
+      <div>
+        <div class="trust-label">Customer Service</div>
+        <div class="trust-desc">24/7 Available Support</div>
+      </div>
+    </div>
+    <div class="trust-item reveal reveal-delay-2">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+      </div>
+      <div>
+        <div class="trust-label">Easy Return</div>
+        <div class="trust-desc">Within 30 days of purchase</div>
+      </div>
+    </div>
+    <div class="trust-item reveal reveal-delay-4">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h6l2 4v3h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="trust-label">Free Shipping</div>
+        <div class="trust-desc">On orders over $75</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     COMPRESSION GEAR — COLLECTION
+     ============================================================ -->
+<section class="section bg-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-title-group">
+        <div class="section-eyebrow">Performance Apparel</div>
+        <h2 class="section-title">COMPRESSION<br>GEAR</h2>
+      </div>
+      <a href="#" class="view-all">
+        View Collection
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="product-grid product-grid-5">
+
+      <!-- Product 1 -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80&auto=format&fit=crop" alt="Compression Tracksuit">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions">
+            <a href="#" class="btn-atc">Add to Cart</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Compression Tracksuit Fitness Tight Running</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $46.82</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#1a1a1a"></div>
+            <div class="swatch" style="background:#c0392b"></div>
+            <div class="swatch" style="background:#2c3e50"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80&auto=format&fit=crop" alt="Training Compression T-Shirt">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions">
+            <a href="#" class="btn-atc">Add to Cart</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Training Compression Clothes Sport T Shirt Men</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $33.39</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#27ae60"></div>
+            <div class="swatch" style="background:#2980b9"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+            <div class="swatch" style="background:#c0392b"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1581122584612-713f89daa8eb?w=600&q=80&auto=format&fit=crop" alt="Compression Set Running">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions">
+            <a href="#" class="btn-atc">Add to Cart</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Compression Set Running Sport Fitness Suit For Men</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $32.67</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#1a1a1a"></div>
+            <div class="swatch" style="background:#e74c3c"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card reveal reveal-delay-4">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80&auto=format&fit=crop" alt="Compression Set Fitness">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions">
+            <a href="#" class="btn-atc">Add to Cart</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Compression Set Fitness Suit for Men Shorts Running</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $33.32</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#ffffff; border-color: #555;"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card reveal reveal-delay-5">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600&q=80&auto=format&fit=crop" alt="Compression Sport T-shirt">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions">
+            <a href="#" class="btn-atc">Add to Cart</a>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Compression Sport T-shirt Man Running</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $30.37</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#1a1a1a"></div>
+            <div class="swatch" style="background:#bdc3c7; border-color:#555;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FITNESS GEAR — SPLIT BANNER -->
+<div class="split-banner">
+  <div class="split-panel reveal-left">
+    <img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900&q=80&auto=format&fit=crop" alt="Fitness Gear" />
+    <div class="split-panel-overlay"></div>
+    <div class="split-panel-content">
+      <div class="split-panel-tag">New Arrivals</div>
+      <div class="split-panel-title">FITNESS<br>GEAR</div>
+      <a href="#" class="btn-sm">
+        Shop Now
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="split-panel reveal-right">
+    <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=900&q=80&auto=format&fit=crop" alt="Recovery Gear" />
+    <div class="split-panel-overlay"></div>
+    <div class="split-panel-content">
+      <div class="split-panel-tag">Best Sellers</div>
+      <div class="split-panel-title">RECOVERY<br>TOOLS</div>
+      <a href="#" class="btn-sm">
+        Explore
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     AB ROLLER — COLLECTION
+     ============================================================ -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-title-group">
+        <div class="section-eyebrow">Core Training</div>
+        <h2 class="section-title">AB ROLLER</h2>
+      </div>
+      <a href="#" class="view-all">
+        View Collection
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80&auto=format&fit=crop" alt="Ab Roller">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Ab Roller Wheel For Abs Core Workout</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $39.10</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#c0392b"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+            <div class="swatch" style="background:#f1c40f"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=600&q=80&auto=format&fit=crop" alt="Ab Roller">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Ab Roller Wheel for Abs Workout</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $39.96</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#2c3e50"></div>
+            <div class="swatch" style="background:#c0392b"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?w=600&q=80&auto=format&fit=crop" alt="Ab Roller">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Ab Roller Wheel For Abs Core Workout</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $40.29</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#2980b9"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-4">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80&auto=format&fit=crop" alt="Ab Roller">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Ab Roller Wheel For Abs Core Workout</div>
+          <div class="product-card-prices">
+            <span class="price-current">$53.65</span>
+            <span class="price-compare">$67.65</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#c0392b"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED PRODUCT — AB ROLLER SPOTLIGHT
+     ============================================================ -->
+<div class="featured-product reveal">
+  <div class="featured-product-inner">
+    <div class="fp-media">
+      <div class="fp-bg-text">CORE</div>
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop" alt="Ab Roller Wheel">
+    </div>
+    <div class="fp-info">
+      <div class="fp-eyebrow">Featured Product</div>
+      <div class="fp-title">AB ROLLER WHEEL<br>FOR ABS CORE<br>WORKOUT</div>
+      <div class="fp-prices">
+        <span class="fp-price">$41.14</span>
+        <span class="fp-compare">$55.14</span>
+        <span class="fp-save">Save 25%</span>
+      </div>
+      <div class="fp-divider"></div>
+      <div class="fp-variants-label">Color — Red</div>
+      <div class="fp-colors">
+        <div class="fp-color active" style="background:#c0392b" title="Red"></div>
+        <div class="fp-color" style="background:#1a1a1a" title="Black"></div>
+        <div class="fp-color" style="background:#2980b9" title="Blue"></div>
+        <div class="fp-color" style="background:#f1c40f" title="Yellow"></div>
+      </div>
+      <div class="fp-atc-row">
+        <button class="fp-atc"><span>Add to Cart</span></button>
+        <button class="fp-bin">Buy It Now</button>
+      </div>
+      <div class="fp-trust-row">
+        <div class="fp-trust-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Free shipping
+        </div>
+        <div class="fp-trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          30-day returns
+        </div>
+        <div class="fp-trust-item">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Secure checkout
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MASSAGE GUN — COLLECTION
+     ============================================================ -->
+<section class="section bg-alt">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-title-group">
+        <div class="section-eyebrow">Recovery Technology</div>
+        <h2 class="section-title">MASSAGE GUN</h2>
+      </div>
+      <a href="#" class="view-all">
+        View Collection
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="product-grid product-grid-5">
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1616279969096-54b228f5b01d?w=600&q=80&auto=format&fit=crop" alt="Massage Gun">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Massage Gun, Handheld Deep Muscle Massager for Body</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $38.49</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#27ae60"></div>
+            <div class="swatch" style="background:#c0392b"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=80&auto=format&fit=crop" alt="Massage Gun">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Massage Gun for Muscle Relax & Body Neck</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $39.73</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#bdc3c7; border-color: #555"></div>
+            <div class="swatch" style="background:#636e72"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&q=80&auto=format&fit=crop" alt="Professional Massage Gun">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Professional Muscle Massage Gun</div>
+          <div class="product-card-prices">
+            <span class="price-current">$59.51</span>
+            <span class="price-compare">$73.51</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#1a1a1a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-4">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1590330297626-d7aff25a0431?w=600&q=80&auto=format&fit=crop" alt="Massage Gun Set">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Professional Massage Guns for Muscle Relaxation</div>
+          <div class="product-card-prices">
+            <span class="price-current">$101.74</span>
+            <span class="price-compare">$115.74</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#bdc3c7; border-color: #555"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-5">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=80&auto=format&fit=crop" alt="Massage Gun Neck Back">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Professional Muscle Massage Gun for Neck and Back</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $38.95</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#bdc3c7; border-color: #555"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+            <div class="swatch" style="background:#636e72"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCT — MASSAGE GUN -->
+<div class="featured-product reveal" style="background:var(--black)">
+  <div class="featured-product-inner" style="flex-direction: row-reverse;">
+    <div class="fp-media" style="background:var(--black-2)">
+      <div class="fp-bg-text" style="color:rgba(255,255,255,.02)">RELAX</div>
+      <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&q=80&auto=format&fit=crop" alt="Massage Gun Featured">
+    </div>
+    <div class="fp-info">
+      <div class="fp-eyebrow">Customer Favourite</div>
+      <div class="fp-title">MASSAGE GUN<br>FOR MUSCLE RELAX<br>& BODY NECK</div>
+      <div class="fp-prices">
+        <span class="fp-price">$57.11</span>
+        <span class="fp-compare">$71.11</span>
+        <span class="fp-save">Save 20%</span>
+      </div>
+      <div class="fp-divider"></div>
+      <div class="fp-variants-label">Model — 30 Gear · Black</div>
+      <div class="fp-colors">
+        <div class="fp-color active" style="background:#2a2a2a; border-color: var(--gold)" title="Black"></div>
+        <div class="fp-color" style="background:#bdc3c7; border-color: transparent" title="Silver"></div>
+      </div>
+      <div class="fp-atc-row">
+        <button class="fp-atc"><span>Add to Cart</span></button>
+        <button class="fp-bin">Buy It Now</button>
+      </div>
+      <div class="fp-trust-row">
+        <div class="fp-trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          In stock
+        </div>
+        <div class="fp-trust-item">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h6l2 4v3h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Ships today
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     YOGA + MEDITATION BANNER
+     ============================================================ -->
+<div class="category-banner reveal">
+  <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=1800&q=80&auto=format&fit=crop" alt="Yoga and Meditation" />
+  <div class="category-banner-overlay"></div>
+  <div class="category-banner-content">
+    <div class="category-banner-tag">Mindful Movement</div>
+    <div class="category-banner-title">YOGA &<br>MEDITATION</div>
+    <div class="category-banner-sub">Shop our most popular products loved by customers</div>
+    <a href="#" class="btn-primary">
+      <span>Shop Now</span>
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============================================================
+     MINI EXERCISE BIKE — COLLECTION
+     ============================================================ -->
+<section class="section section-dark">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-title-group">
+        <div class="section-eyebrow">Cardio Equipment</div>
+        <h2 class="section-title">MINI EXERCISE<br>BIKE</h2>
+      </div>
+      <a href="#" class="view-all">
+        View Collection
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="product-grid product-grid-5">
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80&auto=format&fit=crop" alt="Mini Exercise Bike">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Mini Exercise Bike Arm and Leg Trainer</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $74.54</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#bdc3c7; border-color: #555"></div>
+            <div class="swatch" style="background:#1a1a1a"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=80&auto=format&fit=crop" alt="Mini Exercise Bike">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Mini Exercise Bike</div>
+          <div class="product-card-prices">
+            <span class="price-current">$56.05</span>
+            <span class="price-compare">$70.05</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#bdc3c7; border-color: #555"></div>
+            <div class="swatch" style="background:#636e72"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=80&auto=format&fit=crop" alt="Indoor Mini Bike">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Indoor Mini Fitness Exercise Bike</div>
+          <div class="product-card-prices">
+            <span class="price-current">$85.92</span>
+            <span class="price-compare">$99.92</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#f1c40f"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-4">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=600&q=80&auto=format&fit=crop" alt="Portable Pedal Exerciser">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Portable Pedal Exerciser & Mini Exercise Bike</div>
+          <div class="product-card-prices">
+            <span class="price-current">From $47.55</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#bdc3c7; border-color: #555"></div>
+            <div class="swatch" style="background:#636e72"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-5">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1507398941214-572c25f4b1dc?w=600&q=80&auto=format&fit=crop" alt="Exercise Bike Pedals">
+          <div class="product-card-badge">Sale</div>
+          <div class="product-card-actions"><a href="#" class="btn-atc">Add to Cart</a></div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-name">Exercise Bike Pedals for Home & Office</div>
+          <div class="product-card-prices">
+            <span class="price-current">$60.25</span>
+            <span class="price-compare">$74.25</span>
+          </div>
+          <div class="product-card-swatches">
+            <div class="swatch active" style="background:#ecf0f1; border-color: #555"></div>
+            <div class="swatch" style="background:#27ae60"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROMO STRIP
+     ============================================================ -->
+<div class="promo-strip reveal">
+  <div class="promo-item">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Secure Payments
+  </div>
+  <div class="promo-item">
+    <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+    30-Day Returns
+  </div>
+  <div class="promo-item">
+    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h6l2 4v3h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Free Shipping $75+
+  </div>
+  <div class="promo-item">
+    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    10,000+ Customers
+  </div>
+</div>
+
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<div class="faq">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <div class="section-eyebrow" style="justify-content:center;margin-bottom:12px;">Support</div>
+      <h2 class="section-title" style="text-align:center;font-size:clamp(32px,4vw,54px)">FAQ</h2>
+      <p style="text-align:center;font-size:13px;color:var(--grey-3);letter-spacing:.08em;margin-top:12px;font-weight:300">Questions and Answers</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Can I change the delivery address on my order?
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes, you can change your delivery address within 24 hours of placing your order. Please contact our support team at support@sprint.com or use the live chat. After 24 hours, the order may have already been dispatched and address changes may not be possible.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Do you do international shipping?
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes, we ship worldwide! International shipping times typically range from 7–21 business days depending on the destination. Free shipping applies to US orders over $75. International orders may be subject to local customs duties and taxes.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-2">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          My order appears to have been delivered but I did not receive it.
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We're sorry to hear that! First, check with neighbors or building management as packages are sometimes left there. If you still cannot locate your package, contact us within 7 days of the reported delivery date and we'll investigate and arrange a replacement or refund.</div>
+        </div>
+      </div>
+      <div class="faq-item reveal reveal-delay-3">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How long does it take to get my products?
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">US standard shipping takes 5–10 business days. Expedited shipping (2–3 days) is available at checkout. All orders are processed within 1–2 business days. You'll receive a tracking number via email once your order ships.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<div class="testimonials">
+  <div class="testimonials-header reveal">
+    <div>
+      <div class="section-eyebrow" style="margin-bottom:10px">Real Results</div>
+      <h2 class="section-title">TESTIMONIALS</h2>
+      <p style="font-size:13px;color:var(--grey-3);margin-top:10px;font-weight:300;letter-spacing:.04em">Real results from real customers who train with Sprint gear every day.</p>
+    </div>
+    <div class="rating-summary">
+      <div class="rating-number">4.8</div>
+      <div>
+        <div class="rating-stars">
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="star" viewBox="0 0 24 24" style="opacity:.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="rating-count">6 verified reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="testimonial-text">"The push-up board is honestly one of the best fitness purchases I've made. Super easy to use and I can already feel the difference in my upper body strength."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">D</div>
+        <div>
+          <div class="author-name">Daniel R.</div>
+          <div class="author-verified">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Buyer · Oct 25, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="testimonial-text">"I've been using the massage gun and ab roller for 2 weeks now and the results are actually crazy. My workouts feel way better and recovery is much faster."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2a2a2a">J</div>
+        <div>
+          <div class="author-name">Jason M.</div>
+          <div class="author-verified">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Buyer · Oct 16, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-3">
+      <div class="testimonial-stars">
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="testimonial-text">"I love how accurate the fitness tracker is. It keeps me motivated every day and helps me stay consistent with my goals."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#5d4037">S</div>
+        <div>
+          <div class="author-name">Sarah K.</div>
+          <div class="author-verified">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Buyer · Sep 29, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="testimonial-text">"Best compression gear I have ever bought. The fit is perfect, the fabric breathes incredibly well, and it holds up wash after wash. Sprint is my go-to brand now."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#1a237e">J</div>
+        <div>
+          <div class="author-name">Jordan K.</div>
+          <div class="author-verified">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Buyer · Sep 18, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24" style="opacity:.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="testimonial-text">"Ordered the ab roller and it arrived in two days. The build quality is solid and the knee pad is a nice bonus. Would size up if you are between sizes on the compression gear."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2a2a2a">C</div>
+        <div>
+          <div class="author-name">Chris T.</div>
+          <div class="author-verified">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Buyer · Aug 29, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-3">
+      <div class="testimonial-stars">
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg class="t-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="testimonial-text">"My entire home gym is Sprint gear now. The mini exercise bike and massage gun together have completely transformed my recovery routine. Cannot recommend enough."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#880e4f">M</div>
+        <div>
+          <div class="author-name">Maria L.</div>
+          <div class="author-verified">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Verified Buyer · Aug 24, 2025
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonials-trust reveal">
+    <div class="testimonials-trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      All Reviews Verified
+    </div>
+    <div class="testimonials-trust-item">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      6 Real Customers
+    </div>
+    <div class="testimonials-trust-item">
+      <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+      Updated Regularly
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <!-- Brand -->
+    <div>
+      <div class="footer-brand-logo"><span class="s">S</span>PRINT</div>
+      <p class="footer-brand-desc">At our store, fitness is more than workouts — it's a lifestyle built on discipline, confidence, and self-growth. We provide high-quality fitness gear that helps people train smarter, recover faster, and stay consistent with their goals.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+        </a>
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 00-1.95 1.95A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.5C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Quick Links -->
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Catalog</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Track Order</a></li>
+      </ul>
+    </div>
+    <!-- Legal -->
+    <div>
+      <div class="footer-col-title">Customer Care</div>
+      <ul class="footer-links">
+        <li><a href="#">Search</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <!-- Newsletter -->
+    <div class="footer-newsletter">
+      <div class="footer-col-title">Stay Updated</div>
+      <p class="footer-newsletter-desc">Join the Sprint community. Get training tips, exclusive offers, and new product alerts.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="Your email address">
+        <button class="newsletter-submit">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026, <strong>SPRINT</strong>. Powered by Elite ECOM Shopify.</div>
+    <div class="footer-payments">
+      <div class="payment-icon">VISA</div>
+      <div class="payment-icon">MC</div>
+      <div class="payment-icon">AMEX</div>
+      <div class="payment-icon">PAYPAL</div>
+      <div class="payment-icon">SHOP</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ----- LOADER ----- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1800);
+});
+
+/* ----- CUSTOM CURSOR ----- */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .product-card, .nav-icon, .swatch, .fp-color').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.classList.add('hover');
+    cursorRing.classList.add('hover');
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.classList.remove('hover');
+    cursorRing.classList.remove('hover');
+  });
+});
+
+/* ----- NAV SCROLL ----- */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+/* ----- SCROLL REVEAL ----- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* ----- FAQ TOGGLE ----- */
+function toggleFAQ(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+
+  if (!isOpen) {
+    answer.classList.add('open');
+    btn.classList.add('active');
+  }
+}
+
+/* ----- PRODUCT CARD SWATCHES ----- */
+document.querySelectorAll('.product-card-swatches').forEach(group => {
+  group.querySelectorAll('.swatch').forEach(swatch => {
+    swatch.addEventListener('click', (e) => {
+      e.preventDefault();
+      group.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+    });
+  });
+});
+
+/* ----- FP COLOR SWATCHES ----- */
+document.querySelectorAll('.fp-colors').forEach(group => {
+  group.querySelectorAll('.fp-color').forEach(color => {
+    color.addEventListener('click', () => {
+      group.querySelectorAll('.fp-color').forEach(c => {
+        c.style.borderColor = 'transparent';
+        c.classList.remove('active');
+      });
+      color.style.borderColor = 'var(--gold)';
+      color.classList.add('active');
+    });
+  });
+});
+
+/* ----- SUBTLE PARALLAX ON HERO ----- */
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const heroBg = document.querySelector('.hero-bg img');
+  if (heroBg && scrolled < window.innerHeight) {
+    heroBg.style.transform = `scale(1) translateY(${scrolled * 0.3}px)`;
+  }
+});
+
+/* ----- ADD TO CART ANIMATION ----- */
+document.querySelectorAll('.btn-atc, .fp-atc').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const original = this.textContent;
+    this.innerHTML = '✓ Added!';
+    this.style.background = '#27ae60';
+    this.style.color = '#fff';
+    setTimeout(() => {
+      this.innerHTML = original;
+      this.style.background = '';
+      this.style.color = '';
+    }, 1800);
+  });
+});
+
+/* ----- NAV TOP OFFSET ADJUST ----- */
+const announcementBar = document.querySelector('.announcement');
+function updateNavTop() {
+  const barH = announcementBar.offsetHeight;
+  nav.style.top = barH + 'px';
+}
+updateNavTop();
+window.addEventListener('resize', updateNavTop);
+</script>
+</body>
+</html>
